@@ -115,6 +115,34 @@ appkeys:
 Every app acting as an admin is logged at WARN with the app key and user. Run with enforcement off, check the
 logs for pairs to add, then set `enforceAdminImpersonation: true`.
 
+### Application key store
+
+Application keys and their secrets are read from a properties file by default:
+
+```yaml
+appkeys:
+  file: /path/to/appkeys.properties
+```
+
+They can be read from a Vault KV secret instead, whose entries map each app key to its secret. This needs
+[Spring Cloud Vault](https://spring.io/projects/spring-cloud-vault) (`spring-cloud-starter-vault-config`) on the
+classpath, configured to authenticate to Vault:
+
+```yaml
+appkeys:
+  store: vault          # file (default) or vault
+  vault:
+    backend: secret     # KV mount, default secret
+    path: registry/appkeys
+    kvVersion: 2        # default 2
+```
+
+```
+vault kv put secret/registry/appkeys gbif.portal=... gbif.app.it=...
+```
+
+An unknown app key causes the secret to be read again, at most once a minute, so new apps don't need a restart.
+
 ## Change Log
 [Change Log](CHANGELOG.md)
 

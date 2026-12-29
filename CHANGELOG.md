@@ -1,5 +1,10 @@
 # Change Log
 
+## 2.1.6 (unreleased)
+
+ * Application keys can be read from Vault with `appkeys.store=vault` (`VaultKeyStore`), see
+   [Application key store](README.md#application-key-store). `spring-vault-core` is an optional dependency.
+
 ## 2.1.4 (unreleased)
 
 **Breaking:** GBIF request signatures made by earlier versions are rejected. All signers, Java or not,

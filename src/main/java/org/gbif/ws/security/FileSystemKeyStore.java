@@ -23,9 +23,12 @@ import java.util.Properties;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
+/** Reads application keys from the properties file {@code appkeys.file}. Default store. */
 @Component
+@ConditionalOnProperty(prefix = "appkeys", name = "store", havingValue = "file", matchIfMissing = true)
 public class FileSystemKeyStore implements KeyStore {
 
   private static final Logger LOG = LoggerFactory.getLogger(FileSystemKeyStore.class);
