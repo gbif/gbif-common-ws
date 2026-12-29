@@ -44,6 +44,7 @@
     <spring.version>6.2.14</spring.version>
     <spring-cloud-openfeign.version>4.3.0</spring-cloud-openfeign.version>
     <spring-retry.version>2.0.12</spring-retry.version>
+    <spring-vault.version>3.2.0</spring-vault.version>
 
     <gbif-api.version>2.4.30</gbif-api.version>
     <gbif-common.version>0.60</gbif-common.version>
@@ -260,6 +261,12 @@
       <artifactId>logback-core</artifactId>
       <version>${logback.version}</version>
       <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.vault</groupId>
+      <artifactId>spring-vault-core</artifactId>
+      <version>${spring-vault.version}</version>
+      <optional>true</optional>
     </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
