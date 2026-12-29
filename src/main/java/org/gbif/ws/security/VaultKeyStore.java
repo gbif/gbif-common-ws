@@ -23,6 +23,7 @@ import java.util.Objects;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 import org.springframework.vault.core.VaultKeyValueOperations;
@@ -53,6 +54,7 @@ public class VaultKeyStore implements KeyStore {
   private volatile Map<String, String> store;
   private volatile Instant lastLoad;
 
+  @Autowired
   public VaultKeyStore(
       VaultOperations vaultOperations, AppkeysConfigurationProperties appkeysConfiguration) {
     this(vaultOperations, appkeysConfiguration, Clock.systemUTC());
